@@ -1,1 +1,1 @@
-loadstring(game:HttpGet("https://raw.githubusercontent.com/67HubDev/all/refs/heads/main/mmb.txt"))()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/chihieudz19/OnTop/refs/heads/main/obf_hiulz.lua"))()
