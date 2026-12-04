@@ -1,6 +1,9 @@
+
 local OFFICIAL = {
-	"https://vxezestudio.online/api/scripts/script_YmTFZDGHmgPdt/stream/init"
+	"https://raw.githubusercontent.com/ScriptsTongHop/HiulzHub/refs/heads/main/HiulzCore.lua",
+	"https://vxezestudio.online/api/scripts/script_YmTFZDGHmgPdt/stream/init",
 }
+
 
 local SECRET = "a13ddc0a" .. "0ccd1c09" .. "0b81d361"
 
@@ -42,11 +45,10 @@ local function fetch(url)
 	local ok, body = pcall(function()
 		return game:HttpGet(url)
 	end)
-	if not ok then return nil, "HttpGet lỗi: " .. tostring(body) end
-	if type(body) ~= "string" then return nil, "không nhận được dữ liệu" end
-	if #body <= 1000 then return nil, "dữ liệu quá ngắn (" .. #body .. " byte): " .. body:sub(1, 80) end
-	if body:sub(1, 3) == "404" or body:find("^%s*<") then return nil, "link trả về lỗi: " .. body:sub(1, 80) end
-	return body
+	if ok and type(body) == "string" and #body > 1000 and body:sub(1, 3) ~= "404" and not body:find("^%s*<") then
+		return body
+	end
+	return nil
 end
 
 -- ===== CẢNH BÁO LỪA ĐẢO (key giả / bán key) =====
@@ -83,7 +85,6 @@ local function guiRoots()
 	return roots
 end
 
--- Quét giao diện đang hiện: có ô/nút "nhập key", "get key", link kiếm key... thì coi là đáng ngờ
 local function looksLikeKeyGui()
 	for _, root in ipairs(guiRoots()) do
 		local ok, found = pcall(function()
@@ -166,21 +167,16 @@ if type(loadstring) ~= "function" then
 end
 
 local code, src
-local fails = {}
-for i, url in ipairs(OFFICIAL) do
-	local body, why = fetch(url)
+for _, url in ipairs(OFFICIAL) do
+	local body = fetch(url)
 	if body then
 		code, src = body, url
 		break
 	end
-	warn("[HiulzHub] Không tải được " .. url .. " -> " .. tostring(why))
-	print("[HiulzHub] Không tải được " .. url .. " -> " .. tostring(why))
-	fails[#fails + 1] = "L" .. i .. ": " .. string.sub(tostring(why), 1, 60)
 end
 
 if not code then
-	-- Hiện luôn lý do trong thông báo (nhiều executor mobile không hiện console)
-	notify("Không tải được script. " .. table.concat(fails, " | "))
+	notify("Không tải được script. Kiểm tra mạng rồi thử lại.")
 	return
 end
 
@@ -192,8 +188,11 @@ if not chunk then
 end
 
 local ts, nonce = tostring(os.time()), tostring(math.random(100000, 999999))
-local boot = { url = src, ts = ts, nonce = nonce }
-boot.sig = sign(src .. "|" .. ts .. "|" .. nonce)
+-- GitHub và vxezestudio là cùng 1 bản core, nên luôn ký bằng link chuẩn (vxezestudio)
+-- để core (đã obf) nhận hợp lệ dù tải từ nguồn nào.
+local CANON = "https://vxezestudio.online/api/scripts/script_YmTFZDGHmgPdt/stream/init"
+local boot = { url = CANON, ts = ts, nonce = nonce }
+boot.sig = sign(CANON .. "|" .. ts .. "|" .. nonce)
 
--- Gửi "vé" cho script chính qua tham số (không đặt vào _G/getgenv để người khác khó đọc/giả)
+
 chunk(boot)
