@@ -7,7 +7,6 @@ local OFFICIAL = {
 	"https://raw.githubusercontent.com/67HubDev/all/refs/heads/main/HiulzCore.lua",
 }
 
--- PHẢI GIỐNG HỆT SECRET trong OfficialDev.lua (đoạn GATE ở đầu file)
 local SECRET = "a13ddc0a" .. "0ccd1c09" .. "0b81d361"
 
 local function notify(text)
