@@ -3,7 +3,7 @@
 -- Nó chỉ tải code thật (Core) từ 2 link Core bên dưới. Link khác sẽ không được chạy.
 local OFFICIAL = {
 	"https://raw.githubusercontent.com/ScriptsTongHop/HiulzHub/refs/heads/main/HiulzCore.lua",
-	"https://raw.githubusercontent.com/67HubDev/all/refs/heads/main/HiulzCore.lua",
+	"https://vxezestudio.online/api/scripts/script_YmTFZDGHmgPdt/stream/init",
 }
 
 local SECRET = "a13ddc0a" .. "0ccd1c09" .. "0b81d361"
