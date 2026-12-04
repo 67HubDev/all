@@ -1,8 +1,8 @@
 
 local OFFICIAL = {
+	"https://raw.githubusercontent.com/ScriptsTongHop/HiulzHub/refs/heads/main/HiulzCore.lua",
 	"https://raw.githubusercontent.com/67HubDev/all/refs/heads/main/HiulzCore.lua",
 }
-
 
 local SECRET = "a13ddc0a" .. "0ccd1c09" .. "0b81d361"
 
@@ -84,6 +84,7 @@ local function guiRoots()
 	return roots
 end
 
+-- Quét giao diện đang hiện: có ô/nút "nhập key", "get key", link kiếm key... thì coi là đáng ngờ
 local function looksLikeKeyGui()
 	for _, root in ipairs(guiRoots()) do
 		local ok, found = pcall(function()
@@ -190,5 +191,5 @@ local ts, nonce = tostring(os.time()), tostring(math.random(100000, 999999))
 local boot = { url = src, ts = ts, nonce = nonce }
 boot.sig = sign(src .. "|" .. ts .. "|" .. nonce)
 
-
+-- Gửi "vé" cho script chính qua tham số (không đặt vào _G/getgenv để người khác khó đọc/giả)
 chunk(boot)
