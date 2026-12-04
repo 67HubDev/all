@@ -171,17 +171,21 @@ if type(loadstring) ~= "function" then
 end
 
 local code, src
-for _, url in ipairs(OFFICIAL) do
+local fails = {}
+for i, url in ipairs(OFFICIAL) do
 	local body, why = fetch(url)
 	if body then
 		code, src = body, url
 		break
 	end
 	warn("[HiulzHub] Không tải được " .. url .. " -> " .. tostring(why))
+	print("[HiulzHub] Không tải được " .. url .. " -> " .. tostring(why))
+	fails[#fails + 1] = "L" .. i .. ": " .. string.sub(tostring(why), 1, 60)
 end
 
 if not code then
-	notify("Không tải được script. Kiểm tra mạng rồi thử lại.")
+	-- Hiện luôn lý do trong thông báo (nhiều executor mobile không hiện console)
+	notify("Không tải được script. " .. table.concat(fails, " | "))
 	return
 end
 
