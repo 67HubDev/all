@@ -195,4 +195,7 @@ local boot = { url = CANON, ts = ts, nonce = nonce }
 boot.sig = sign(CANON .. "|" .. ts .. "|" .. nonce)
 
 
+-- Đưa boot vào cả biến toàn cục để core đọc được dù bên host có chuyển "..." hay không
+pcall(function() _G.HzBoot = boot end)
+pcall(function() if getgenv then getgenv().HzBoot = boot end end)
 chunk(boot)
