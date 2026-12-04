@@ -1,9 +1,13 @@
+-- HiulzHub Loader
+-- File này đặt tại 2 link cũ (OfficialDev.lua và 67hub.vn.lua), người dùng không phải đổi gì.
+-- Nó chỉ tải code thật (Core) từ 2 link Core bên dưới. Link khác sẽ không được chạy.
 
 local OFFICIAL = {
 	"https://raw.githubusercontent.com/ScriptsTongHop/HiulzHub/refs/heads/main/HiulzCore.lua",
 	"https://raw.githubusercontent.com/67HubDev/all/refs/heads/main/HiulzCore.lua",
 }
 
+-- PHẢI GIỐNG HỆT SECRET trong OfficialDev.lua (đoạn GATE ở đầu file)
 local SECRET = "a13ddc0a" .. "0ccd1c09" .. "0b81d361"
 
 local function notify(text)
@@ -44,10 +48,11 @@ local function fetch(url)
 	local ok, body = pcall(function()
 		return game:HttpGet(url)
 	end)
-	if ok and type(body) == "string" and #body > 1000 and body:sub(1, 3) ~= "404" and not body:find("^%s*<") then
-		return body
-	end
-	return nil
+	if not ok then return nil, "HttpGet lỗi: " .. tostring(body) end
+	if type(body) ~= "string" then return nil, "không nhận được dữ liệu" end
+	if #body <= 1000 then return nil, "dữ liệu quá ngắn (" .. #body .. " byte): " .. body:sub(1, 80) end
+	if body:sub(1, 3) == "404" or body:find("^%s*<") then return nil, "link trả về lỗi: " .. body:sub(1, 80) end
+	return body
 end
 
 -- ===== CẢNH BÁO LỪA ĐẢO (key giả / bán key) =====
@@ -168,11 +173,12 @@ end
 
 local code, src
 for _, url in ipairs(OFFICIAL) do
-	local body = fetch(url)
+	local body, why = fetch(url)
 	if body then
 		code, src = body, url
 		break
 	end
+	warn("[HiulzHub] Không tải được " .. url .. " -> " .. tostring(why))
 end
 
 if not code then
