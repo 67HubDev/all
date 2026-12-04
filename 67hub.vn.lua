@@ -1,7 +1,6 @@
 -- HiulzHub Loader
 -- File này đặt tại 2 link cũ (OfficialDev.lua và 67hub.vn.lua), người dùng không phải đổi gì.
 -- Nó chỉ tải code thật (Core) từ 2 link Core bên dưới. Link khác sẽ không được chạy.
-
 local OFFICIAL = {
 	"https://raw.githubusercontent.com/ScriptsTongHop/HiulzHub/refs/heads/main/HiulzCore.lua",
 	"https://raw.githubusercontent.com/67HubDev/all/refs/heads/main/HiulzCore.lua",
