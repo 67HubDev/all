@@ -1,8 +1,5 @@
--- HiulzHub Loader
--- File này đặt tại 2 link cũ (OfficialDev.lua và 67hub.vn.lua), người dùng không phải đổi gì.
--- Nó chỉ tải code thật (Core) từ 2 link Core bên dưới. Link khác sẽ không được chạy.
 local OFFICIAL = {
-	"https://vxezestudio.online/api/scripts/script_YmTFZDGHmgPdt/stream/init",
+	"https://vxezestudio.online/api/scripts/script_YmTFZDGHmgPdt/stream/init"
 }
 
 local SECRET = "a13ddc0a" .. "0ccd1c09" .. "0b81d361"
